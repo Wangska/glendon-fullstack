@@ -1,0 +1,107 @@
+<?php
+// Check if user just logged out
+$showLogoutMessage = isset($_GET['logged_out']);
+?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Coffee Bliss - Home</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Navigation -->
+  <header>
+    <nav class="navbar">
+      <div class="logo">☕ Coffee Bliss</div>
+      <ul class="nav-links">
+        <li><a href="index.php" aria-current="page">Home</a></li>
+        <li><a href="login.php">Login</a></li>
+        <li><a href="signup.php" class="btn nav-btn">Sign Up</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-text">
+        <?php if ($showLogoutMessage): ?>
+          <div style="background: #d4edda; color: #155724; padding: 15px; border-radius: 8px; margin-bottom: 20px; text-align: center;">
+            ✅ You have been logged out successfully. Thanks for visiting Coffee Bliss!
+          </div>
+        <?php endif; ?>
+        <h1>Freshly Brewed Happiness</h1>
+        <p>Discover the taste of authentic coffee, crafted with love.</p>
+        <a href="signup.php" class="btn hero-btn">Get Started</a>
+      </div>
+      <div class="hero-img">
+        <img src="image/coffee-heros.png" alt="Coffee Cup" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section class="about">
+    <div class="about-content">
+      <div class="about-text">
+        <h2>About Us</h2>
+        <p>At Coffee Bliss, we believe coffee is more than a drink – it's an experience.<br>
+           From bean to cup, we ensure every sip brings warmth, energy, and a touch of joy.</p>
+      </div>
+      <div class="about-img">
+        <img src="image/about-coffee.png" alt="About Coffee Bliss" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+
+  <!-- Featured Coffee Menu -->
+  <section class="menu">
+    <h2>Our Favorites</h2>
+    <div class="menu-grid">
+      <div class="card">
+        <img src="image/rum.jpg" alt="Espresso" class="menu-img" loading="lazy">
+        <h3>Espresso</h3>
+        <p>Rich and bold flavor, the perfect energy booster.</p>
+      </div>
+      <div class="card">
+        <img src="image/cappuccino.jpg" alt="Cappuccino" class="menu-img" loading="lazy">
+        <h3>Cappuccino</h3>
+        <p>Classic Italian delight topped with creamy froth.</p>
+      </div>
+      <div class="card">
+        <img src="image/bugnaws.jpg" alt="Iced Coffee" class="menu-img" loading="lazy">
+        <h3>Iced Coffee</h3>
+        <p>Refreshing and smooth, served chilled to perfection.</p>
+      </div>
+      <div class="card">
+        <img src="image/gamay.jpg" alt="Iced Coffee" class="menu-img" loading="lazy">
+        <h3>Iced Coffee</h3>
+        <p>Refreshing and smooth, served chilled to perfection.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Call to Action -->
+  <section class="cta">
+    <h2>Join Our Coffee Lovers Community</h2>
+    <p>Sign up today and get exclusive offers, discounts, and updates.</p>
+    <a href="signup.php" class="btn cta-btn">Sign Up Now</a>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-content">
+      <p>&copy; 2025 Coffee Bliss | All rights reserved.</p>
+      <div class="socials">
+        <a href="#" aria-label="Facebook"><img src="image/facebook.jpg" alt="Facebook" loading="lazy"></a>
+        <a href="#" aria-label="Instagram"><img src="image/instagram.jpg" alt="Instagram" loading="lazy"></a>
+        <a href="#" aria-label="Twitter"><img src="image/twitter.jpg" alt="Twitter" loading="lazy"></a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

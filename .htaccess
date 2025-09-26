@@ -1,0 +1,48 @@
+# Coffee Bliss Apache Configuration
+
+# Enable mod_rewrite
+RewriteEngine On
+
+# Redirect .html files to .php files
+RewriteCond %{THE_REQUEST} ^[A-Z]{3,}\s/+(.*)\.html[\s?] [NC]
+RewriteRule ^ /%1.php [R=301,L]
+
+# Internally rewrite .html requests to .php
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^([^.]+)\.html$ $1.php [L]
+
+# Hide .php extension from URLs
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^([^.]+)$ $1.php [L]
+
+# Security headers
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options nosniff
+    Header always set X-Frame-Options DENY
+    Header always set X-XSS-Protection "1; mode=block"
+    Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# Prevent access to sensitive files
+<Files "config/database.php">
+    Order Allow,Deny
+    Deny from all
+</Files>
+
+<Files "includes/auth.php">
+    Order Allow,Deny
+    Deny from all
+</Files>
+
+# Prevent access to .htaccess and other sensitive files
+<FilesMatch "^\.ht">
+    Order Allow,Deny
+    Deny from all
+</FilesMatch>
+
+# Error pages
+ErrorDocument 404 /index.php
+ErrorDocument 500 /index.php
